@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love In Sensation</title>
+    <style>
+        /* CSS UNTUK TAMPILAN */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .btn-redirect {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #2d3436;
+            color: #ffffff;
+            text-decoration: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-redirect:hover {
+            background-color: #000000;
+        }
+
+        .btn-redirect span {
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .timer-text {
+            color: #333333;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        #seconds {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button class="btn-redirect" id="ctaBtn">
+            <span>▶</span> WATCH VIDEO
+        </button>
+
+        <p class="timer-text">
+            Redirecting in <span id="seconds">3</span> seconds...
+        </p>
+    </div>
+
+    <script>
+        // --- KONFIGURASI ---
+        const targetURL = "https://vowsavageskim.com/uxew973cpz?key=f738358861362dcbdd64a1ed74e31c87";
+        let timeLeft = 3;
+
+        const timerDisplay = document.getElementById('seconds');
+        const ctaButton = document.getElementById('ctaBtn');
+
+        // Fungsi utama untuk pindah halaman
+        function redirectToTarget() {
+            window.location.href = targetURL;
+        }
+
+        // 1. Trigger Klik Manual
+        ctaButton.addEventListener('click', () => {
+            redirectToTarget();
+        });
+
+        // 2. Trigger Otomatis (Countdown)
+        const countdownInterval = setInterval(() => {
+            timeLeft--;
+            timerDisplay.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdownInterval);
+                redirectToTarget();
+            }
+        }, 1000);
+
+        // Security: Mencegah user terjebak back-button (opsional)
+        // window.history.replaceState(null, null, window.location.href);
+    </script>
+</body>
+</html>
